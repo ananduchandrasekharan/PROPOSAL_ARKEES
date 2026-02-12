@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+<h1>Hey Arkoosa❤️</h1>
+<p>Will you be my Valentine? 🌹</p>
+<div class="buttons">
+<button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+<!-- FLIP BUTTON -->
+<div class="flip-container">
+<div class="flip-inner" id="flipCard">
+<div class="flip-front">
+<button onclick="noClicked()">No 😐</button>
+</div>
+<div class="flip-back">
+<button onclick="yesClicked()">Yes 💖</button>
+</div>
+</div>
+</div>
+</div>
+<div id="loveMsg">
+   💖 Yayyy! I knew it 😘
+</div>
+</div>
+
+
+
+<!-- Popup -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>❌ Invalid option selected</h3>
+<button onclick="closePopup()">OK</button>
+</div>
+</div>
+<!-- Video Player -->
+<div class="video-container" id="videoContainer">
+<video id="loveVideo" controls>
+<source src="assets/video.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+</div>
+
+
+
+
+<script>
+ let noCount = 0;
+ function noClicked() {
+   noCount++;
+   if (noCount === 1) {
+     document.getElementById("popup").style.display = "flex";
+   } else {
+     document.getElementById("flipCard").classList.add("flipped");
+   }
+ }
+ function closePopup() {
+   document.getElementById("popup").style.display = "none";
+ }
+ function yesClicked() {
+   document.getElementById("loveMsg").style.display = "block";
+    startHearts();
+   setTimeout(() => {
+     const videoContainer = document.getElementById("videoContainer");
+     const video = document.getElementById("loveVideo");
+     videoContainer.style.display = "flex";
+     video.play();
+   }, 5000);
+ }
+
+
+
+  function startHearts() {
+   for (let i = 0; i < 18; i++) {
+     const heart = document.createElement("div");
+     heart.className = "heart";
+     heart.textContent = "💖";
+     heart.style.left = Math.random() * 100 + "vw";
+     heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+     document.body.appendChild(heart);
+     setTimeout(() => heart.remove(), 5000);
+   }
+ }
+
+
+
+
+ function startHearts() {
+ const container = document.getElementById("heartsContainer");
+ for (let i = 0; i < 40; i++) {
+   const heart = document.createElement("div");
+   heart.classList.add("heart");
+   heart.innerHTML = "❤️";
+   heart.style.left = Math.random() * 100 + "vw";
+   heart.style.animationDuration = (Math.random() * 1 + 3) + "s";
+   heart.style.fontSize = (Math.random() * 15 + 20) + "px";
+   container.appendChild(heart);
+   setTimeout(() => {
+     heart.remove();
+   }, 4000);
+ }
+}
+
+</script>
+
+<div id="heartsContainer"></div>
+
+</body>
+</html>
